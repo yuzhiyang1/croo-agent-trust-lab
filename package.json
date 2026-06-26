@@ -1,0 +1,19 @@
+{
+  "name": "croo-agent-trust-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A paid-call trust auditor that scores CROO agents, red-teams listings, and emits trust cards, reports, and receipts.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check src/trust-engine.js && node --check src/app.js"
+  },
+  "keywords": [
+    "croo",
+    "agent",
+    "verification",
+    "trust",
+    "research",
+    "prototype"
+  ],
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CROO Agent Trust Lab</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="./src/trust-engine.js" defer></script>
+    <script src="./src/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel" aria-label="CROO Agent Trust Lab overview">
+        <div class="hero-copy">
+          <p class="eyebrow">CROO Agent Hackathon Prototype</p>
+          <h1>CROO Agent Trust Lab</h1>
+          <p class="hero-summary">
+            A paid verification agent for the agent marketplace: buy-before-you-buy trust cards,
+            red-team findings, evidence checks, and listing improvement plans.
+          </p>
+        </div>
+
+        <div class="agent-card" aria-label="Agent commerce card">
+          <div class="agent-card__header">
+            <span class="status-dot"></span>
+            <span>Callable trust auditor</span>
+          </div>
+          <dl>
+            <div>
+              <dt>Buyer preflight</dt>
+              <dd>1 USDC / audit</dd>
+            </div>
+            <div>
+              <dt>Primary track</dt>
+              <dd>Data &amp; Verification</dd>
+            </div>
+            <div>
+              <dt>Secondary track</dt>
+              <dd>Research &amp; Intelligence</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <form class="input-panel" id="trust-form">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Input</p>
+              <h2>Audit an agent listing</h2>
+            </div>
+            <button class="icon-button" type="button" id="reset-button" aria-label="Reset input" title="Reset input">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+
+          <label for="agent-input">Agent README, listing, endpoint notes, or pitch</label>
+          <textarea id="agent-input" spellcheck="false"></textarea>
+
+          <div class="sample-row" aria-label="Sample agent inputs">
+            <button type="button" class="sample-chip" data-sample="trustLab">Trust Lab</button>
+            <button type="button" class="sample-chip" data-sample="bounty">Bounty Triage</button>
+            <button type="button" class="sample-chip" data-sample="shipkit">ShipKit</button>
+            <button type="button" class="sample-chip" data-sample="proofmesh">ProofMesh</button>
+          </div>
+
+          <button class="primary-button" type="submit">
+            <i data-lucide="shield-check"></i>
+            Run trust audit
+          </button>
+        </form>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Output</p>
+              <h2>Agent Trust Card</h2>
+            </div>
+            <button class="icon-button" type="button" id="copy-button" aria-label="Copy report" title="Copy report">
+              <i data-lucide="copy"></i>
+            </button>
+          </div>
+
+          <div class="score-card">
+            <div>
+              <span class="score-label">Trust score</span>
+              <strong id="trust-score">--</strong>
+              <span id="trust-grade">--</span>
+            </div>
+            <div class="score-ring" id="score-ring" aria-hidden="true"></div>
+          </div>
+
+          <article class="brief-card">
+            <p class="eyebrow">Audited agent</p>
+            <h3 id="agent-name">Run an audit to generate a trust card.</h3>
+            <p id="buyer-line"></p>
+            <p id="verdict-line"></p>
+          </article>
+
+          <div class="criteria-grid" id="criteria-grid"></div>
+
+          <div class="action-row">
+            <button class="secondary-button" type="button" id="report-button">
+              <i data-lucide="file-down"></i>
+              Markdown report
+            </button>
+            <button class="secondary-button" type="button" id="receipt-button">
+              <i data-lucide="receipt-text"></i>
+              Receipt JSON
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="matrix-panel">
+        <div class="section-title">
+          <i data-lucide="radar"></i>
+          <h2>Competitor trust matrix</h2>
+        </div>
+        <div class="table-wrap">
+          <table id="competitor-table"></table>
+        </div>
+      </section>
+
+      <section class="delivery-grid">
+        <article>
+          <div class="section-title">
+            <i data-lucide="scan-search"></i>
+            <h2>Proof checks</h2>
+          </div>
+          <ul class="proof-list" id="proof-list"></ul>
+        </article>
+
+        <article>
+          <div class="section-title">
+            <i data-lucide="shield-alert"></i>
+            <h2>Red-team findings</h2>
+          </div>
+          <ul class="checklist" id="safety-list"></ul>
+        </article>
+
+        <article>
+          <div class="section-title">
+            <i data-lucide="wrench"></i>
+            <h2>Listing improvements</h2>
+          </div>
+          <ul class="checklist" id="recommendation-list"></ul>
+        </article>
+      </section>
+
+      <section class="delivery-grid delivery-grid--wide">
+        <article>
+          <div class="section-title">
+            <i data-lucide="braces"></i>
+            <h2>Agent contract</h2>
+          </div>
+          <pre id="agent-contract"></pre>
+        </article>
+
+        <article>
+          <div class="section-title">
+            <i data-lucide="receipt"></i>
+            <h2>Paid-call receipt</h2>
+          </div>
+          <pre id="receipt-preview"></pre>
+        </article>
+      </section>
+
+      <section class="state-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Prototype state</p>
+            <h2>Visible decision state</h2>
+          </div>
+        </div>
+        <pre id="state-dump"></pre>
+      </section>
+    </main>
+  </body>
+</html>
